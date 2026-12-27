@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Set up 2FA</h2>
+    <p>1. Scan this with Google Authenticator.</p>
+    <div class="qr">{{ qr_svg|safe }}</div>
+    <p class="small">Or type this key: {{ secret }}</p>
+    <p>2. Enter the 6 digit code.</p>
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="text" name="code" placeholder="123456" maxlength="6" required>
+        <button type="submit">Turn on 2FA</button>
+    </form>
+    <p><a href="{{ url_for('dashboard') }}">Cancel</a></p>
+{% endblock %}

@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #eef1f5;
+}
+
+.box {
+    width: 300px;
+    margin: 60px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #ccc;
+    text-align: center;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    box-sizing: border-box;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.message {
+    background: #fff3cd;
+    padding: 8px;
+}
+
+.small {
+    font-size: 12px;
+    color: #666;
+    word-break: break-all;
+}
+
+.qr svg {
+    width: 200px;
+    height: 200px;
+}

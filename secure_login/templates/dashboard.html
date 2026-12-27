@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Welcome, {{ user["username"] }}!</h2>
+    <p>You are logged in.</p>
+    {% if user["otp_enabled"] %}
+        <p>2FA: <b>On</b></p>
+    {% else %}
+        <p>2FA: <b>Off</b> - <a href="{{ url_for('setup_2fa') }}">Turn on</a></p>
+    {% endif %}
+    <form method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">Logout</button>
+    </form>
+{% endblock %}
